@@ -143,6 +143,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 .ic2{display:flex;gap:18px;justify-content:center;align-items:flex-start}.ic2 p{margin:4px 0 0;font-size:12px;color:var(--ink2);text-align:center;letter-spacing:.1em}
 @media (max-width:560px){.row8{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tgrid{grid-template-columns:1fr}}@media (max-width:480px){.wrap{padding:22px 16px 56px}.hero h1{font-size:36px}.hero h2{font-size:14px;letter-spacing:.16em}.hero p{font-size:14px;padding:0 4px}.rcode{font-size:28px}.qtitle{font-size:19px}.opt{font-size:15px;padding:13px 13px}.sc .fig{height:64px}.sc b{font-size:17px}.sc i{font-size:11.5px}.sc2 .ci{flex:0 0 54px}.sc2 .ci img{width:54px!important;height:54px!important}.sc2 .tx p{font-size:13px}.tc .tcn{font-size:15px}.card{padding:16px}.acts{gap:8px}.btn.small{padding:9px 16px;font-size:13.5px}.hrec .hm span{font-size:11px}}
 </style>
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?4b35cdd1caabcff51e1e96860d2e547e";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -1071,6 +1080,16 @@ function buildCard(sn){
   return p;
 }
 
+
+/* ===== 访问统计事件（百度统计；未加载统计代码时自动跳过） ===== */
+function track(action,label){ try{ if(window._hmt && window._hmt.push) window._hmt.push(['_trackEvent','测评',action,label||'']); }catch(e){} }
+start=(function(f){ return function(){ track('开始测试'); return f.apply(this,arguments); }; })(start);
+renderResult=(function(f){ return function(){ var r=f.apply(this,arguments); try{ var sn=state.snap||{}; track('完成测试', sn.typeName||''); var b=sn.between||{}; if(b.dao||b.work||b.life) track('加试后仍接近', sn.typeName||''); }catch(e){} return r; }; })(renderResult);
+goExport=(function(f){ return function(){ track('打开导出'); return f.apply(this,arguments); }; })(goExport);
+copyResultImage=(function(f){ return function(){ track('复制图片','结果页'); return f.apply(this,arguments); }; })(copyResultImage);
+copyExportImage=(function(f){ return function(){ track('复制图片','导出页'); return f.apply(this,arguments); }; })(copyExportImage);
+addTieRound=(function(f){ return function(){ var n=f.apply(this,arguments); if(n>0) track('触发加试', String(n)+'题'); return n; }; })(addTieRound);
+
 renderHome(); renderCodex();
 document.getElementById('btn-start').onclick=start;
 document.getElementById('btn-again').onclick=start;
@@ -1082,7 +1101,7 @@ document.getElementById('btn-codex-r').onclick=function(){ show('v-codex'); };
 document.getElementById('btn-codex-back').onclick=function(){ if(state.result) show('v-result'); else show('v-home'); };
 document.getElementById('btn-export').onclick=goExport;
 document.getElementById('btn-ex-back').onclick=function(){ show('v-result'); };
-var _dl=document.getElementById('dl-link'); if(_dl){ _dl.addEventListener('click',function(e){ if(!cardCache.blobURL){ e.preventDefault(); downloadExport(); } }); }
+var _dl=document.getElementById('dl-link'); if(_dl){ _dl.addEventListener('click',function(e){ track('下载图片'); if(!cardCache.blobURL){ e.preventDefault(); downloadExport(); } }); }
 document.getElementById('btn-ex-copy').onclick=copyExportImage;
 document.getElementById('btn-hist-home').onclick=function(){ renderHistory(); show('v-history'); };
 document.getElementById('btn-hist-back').onclick=function(){ show('v-home'); };
